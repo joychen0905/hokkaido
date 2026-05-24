@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="北海道旅遊">
+<meta name="theme-color" content="#0C447C">
+<title>北海道薰衣草行 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --border: rgba(0,0,0,0.09);
+  --border2: rgba(0,0,0,0.15);
+  --text: #1a1a2e;
+  --text2: #6b7280;
+  --text3: #9ca3af;
+  --primary: #0C447C;
+  --primary-light: #185FA5;
+  --primary-bg: #E6F1FB;
+  --primary-mid: #B5D4F4;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 8px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1923;
+    --card: #1a2535;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0f4f8;
+    --text2: #8fa3b8;
+    --text3: #5a7590;
+    --primary-bg: #0d2a44;
+    --primary-mid: #1a4a6e;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif; color: var(--text); }
+
+/* Layout */
+.app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--bg); position: relative; }
+.header { background: linear-gradient(135deg, #0C447C 0%, #1a6bb5 100%); padding: 52px 16px 16px; flex-shrink: 0; }
+.header h1 { font-size: 18px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 8px; }
+.header p { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+.scroll-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 80px; }
+
+/* Nav */
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: var(--card); border-top: 0.5px solid var(--border); display: flex; padding-bottom: env(safe-area-inset-bottom); z-index: 100; }
+.nav-btn { flex: 1; padding: 10px 4px 8px; font-size: 10px; border: none; background: transparent; cursor: pointer; color: var(--text2); display: flex; flex-direction: column; align-items: center; gap: 3px; transition: color 0.15s; }
+.nav-btn i { font-size: 22px; }
+.nav-btn.active { color: var(--primary-light); }
+.nav-btn.active i { font-weight: 600; }
+
+/* Tabs */
+.tab { display: none; flex-direction: column; gap: 10px; }
+.tab.active { display: flex; }
+
+/* Cards */
+.card { background: var(--card); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 14px; box-shadow: var(--shadow); }
+.card-title { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.card-title i { font-size: 16px; color: var(--primary-light); }
+
+/* Dest card */
+.dest-card { background: linear-gradient(135deg, #0C447C 0%, #1a6bb5 100%); border-radius: var(--radius); padding: 16px; color: #fff; box-shadow: 0 4px 16px rgba(12,68,124,0.35); }
+.dest-card h2 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.dest-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+.dest-meta span { font-size: 11px; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
+
+/* Day tabs */
+.day-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.day-tab { font-size: 11px; padding: 5px 10px; border-radius: 99px; border: 0.5px solid var(--border2); background: transparent; cursor: pointer; color: var(--text2); text-align: center; line-height: 1.3; transition: all 0.15s; }
+.day-tab.active { background: var(--primary-light); color: #fff; border-color: var(--primary-light); }
+
+/* Trip items */
+.day-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.day-label { font-size: 12px; font-weight: 600; color: var(--primary-light); }
+.trip-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
+.trip-item:last-child { border-bottom: none; }
+.trip-time { font-size: 10px; color: var(--text3); min-width: 46px; padding-top: 2px; }
+.trip-body { flex: 1; }
+.trip-name { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.trip-note { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.trip-tag { font-size: 10px; padding: 2px 8px; border-radius: 99px; flex-shrink: 0; white-space: nowrap; }
+.tag-t{background:#FEF0EB;color:#c2410c} .tag-s{background:#ECFDF5;color:#065f46}
+.tag-h{background:#EEF2FF;color:#3730a3} .tag-f{background:#FFFBEB;color:#92400e} .tag-a{background:#F0FDF4;color:#166534}
+@media (prefers-color-scheme: dark) {
+  .tag-t{background:#3d1a0e;color:#fb923c} .tag-s{background:#052e1c;color:#4ade80}
+  .tag-h{background:#1e1b4b;color:#a5b4fc} .tag-f{background:#2d1f06;color:#fbbf24} .tag-a{background:#052e16;color:#86efac}
+}
+.trip-actions { display: flex; gap: 2px; flex-shrink: 0; }
+.icon-btn { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 17px; padding: 3px; display: flex; align-items: center; border-radius: 6px; }
+.icon-btn:hover, .icon-btn:active { color: var(--primary-light); background: var(--primary-bg); }
+.icon-btn.del:hover, .icon-btn.del:active { color: #dc2626; background: #fef2f2; }
+.add-row-btn { width: 100%; border: 1px dashed var(--border2); background: transparent; border-radius: var(--radius-sm); padding: 9px; font-size: 12px; color: var(--primary-light); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 8px; }
+
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; align-items: flex-end; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal-sheet { background: var(--card); border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+.modal-handle { width: 36px; height: 4px; background: var(--border2); border-radius: 99px; margin: 0 auto 16px; }
+.modal-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+.modal-title i { color: var(--primary-light); }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.field label { font-size: 12px; color: var(--text2); font-weight: 500; }
+.field input, .field select, .field textarea {
+  font-size: 15px; padding: 10px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border2); background: var(--bg); color: var(--text);
+  width: 100%; outline: none; -webkit-appearance: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary-light); }
+.field textarea { resize: none; height: 72px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modal-btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn-save { background: var(--primary-light); color: #fff; border: none; border-radius: var(--radius-sm); padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; flex: 1; }
+.btn-cancel { background: var(--bg); color: var(--text2); border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 12px; font-size: 15px; cursor: pointer; }
+
+/* Currency */
+.rate-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.update-btn { display: flex; align-items: center; gap: 5px; font-size: 12px; background: var(--primary-bg); color: var(--primary-light); border: none; border-radius: var(--radius-sm); padding: 7px 12px; cursor: pointer; font-weight: 500; }
+.update-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.rate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.rate-box { background: var(--bg); border-radius: var(--radius-sm); padding: 12px; }
+.rate-box-label { font-size: 10px; color: var(--text2); margin-bottom: 4px; }
+.rate-box-val { font-size: 15px; font-weight: 600; color: var(--text); }
+.rate-info { font-size: 10px; color: var(--text3); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; padding: 2px 8px; border-radius: 99px; }
+.badge-live { background: #dcfce7; color: #166534; }
+.badge-static { background: #fef9c3; color: #854d0e; }
+.badge-err { background: #fee2e2; color: #991b1b; }
+@media (prefers-color-scheme: dark) {
+  .badge-live{background:#052e1c;color:#4ade80} .badge-static{background:#2d1f06;color:#fbbf24} .badge-err{background:#3b0a0a;color:#f87171}
+}
+.result-box { background: var(--primary-bg); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 12px; }
+.result-box-label { font-size: 11px; color: var(--primary-light); margin-bottom: 4px; }
+.result-box-val { font-size: 26px; font-weight: 700; color: var(--primary-light); }
+.quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.quick-btn { font-size: 12px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--border2); background: transparent; cursor: pointer; color: var(--text2); }
+.quick-btn:active { background: var(--primary-bg); color: var(--primary-light); }
+.quick-result { font-size: 14px; color: var(--text); margin-top: 8px; min-height: 20px; font-weight: 500; }
+.rate-note { font-size: 10px; color: var(--text3); margin-top: 10px; text-align: center; }
+
+/* Transport */
+.transport-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.transport-row:last-child { border-bottom: none; }
+.transport-name { flex: 1; color: var(--text); }
+.transport-cost { font-weight: 600; color: var(--text); min-width: 72px; text-align: right; }
+.transport-actions { display: flex; gap: 2px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.add-inline-btn { font-size: 12px; background: var(--primary-bg); color: var(--primary-light); border: none; border-radius: var(--radius-sm); padding: 5px 10px; cursor: pointer; display: flex; align-items: center; gap: 4px; font-weight: 500; }
+.total-line { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding-top: 10px; border-top: 0.5px solid var(--border2); margin-top: 4px; color: var(--text); }
+
+/* Budget */
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.metric { background: var(--bg); border-radius: var(--radius-sm); padding: 12px; }
+.metric-label { font-size: 10px; color: var(--text2); margin-bottom: 4px; }
+.metric-val { font-size: 18px; font-weight: 700; color: var(--text); }
+.metric-val.ok { color: #059669; }
+.metric-val.over { color: #dc2626; }
+.progress-track { background: var(--border); border-radius: 99px; height: 8px; overflow: hidden; margin: 8px 0 4px; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; background: var(--primary-light); }
+.prog-label { font-size: 10px; color: var(--text3); text-align: right; }
+.budget-input-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+.budget-input-row:last-child { border-bottom: none; }
+.budget-cat-label { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); flex: 1; }
+.budget-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.budget-cat-input { width: 96px; font-size: 13px; padding: 6px 9px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--bg); color: var(--text); text-align: right; outline: none; }
+.budget-cat-input:focus { border-color: var(--primary-light); }
+.total-budget-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border2); }
+.total-budget-wrap label { font-size: 13px; color: var(--text2); flex: 1; font-weight: 500; }
+.total-budget-input { width: 120px; font-size: 16px; font-weight: 700; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border2); background: var(--bg); color: var(--text); text-align: right; outline: none; }
+.total-budget-input:focus { border-color: var(--primary-light); }
+.compare-row { padding: 9px 0; border-bottom: 0.5px solid var(--border); }
+.compare-row:last-child { border-bottom: none; }
+.compare-header { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.compare-name { font-size: 12px; color: var(--text); flex: 1; }
+.compare-pct { font-size: 11px; font-weight: 600; }
+.over-badge { font-size: 10px; color: #dc2626; background: #fee2e2; padding: 1px 8px; border-radius: 99px; }
+@media (prefers-color-scheme: dark) { .over-badge{background:#3b0a0a;color:#f87171} }
+.bar-row { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; }
+.bar-lbl { font-size: 10px; color: var(--text3); width: 28px; }
+.bar-track { flex: 1; background: var(--bg); border: 0.5px solid var(--border); border-radius: 99px; height: 8px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; transition: width 0.35s; }
+.bar-amt { font-size: 11px; font-weight: 600; min-width: 64px; text-align: right; color: var(--text); }
+.bar-amt.over-text { color: #dc2626; }
+.legend { display: flex; gap: 14px; margin-top: 12px; font-size: 10px; color: var(--text2); flex-wrap: wrap; }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* Expense */
+.exp-list-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+.exp-list-item:last-child { border-bottom: none; }
+.exp-label { display: flex; align-items: center; gap: 7px; color: var(--text); }
+.exp-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.exp-amt { font-weight: 600; color: var(--text); }
+.success-toast { font-size: 12px; color: #059669; background: #dcfce7; border-radius: var(--radius-sm); padding: 8px 12px; display: none; align-items: center; gap: 6px; margin-top: 8px; }
+@media (prefers-color-scheme: dark) { .success-toast{background:#052e1c;color:#4ade80} }
+.submit-btn { background: var(--primary-light); color: #fff; border: none; border-radius: var(--radius-sm); padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 8px; }
+
+/* Util */
+.spin { display: inline-block; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty-msg { font-size: 12px; color: var(--text3); text-align: center; padding: 14px 0; }
+input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="header">
+    <h1><i class="ti ti-map-pin"></i>北海道薰衣草行</h1>
+    <p>2026/6/29 — 7/6 · 8天7夜</p>
+  </div>
+
+  <div class="scroll-area" id="scroll-area">
+
+    <!-- 行程 -->
+    <div class="tab active" id="tab-itinerary">
+      <div class="dest-card">
+        <h2>🌸 北海道 · 富良野 · 美瑛 · 旭川 · 小樽 · 札幌</h2>
+        <div class="dest-meta">
+          <span><i class="ti ti-calendar-event"></i> 6/29~7/6</span>
+          <span><i class="ti ti-plane"></i> 虎航桃園→新千歲</span>
+          <span><i class="ti ti-moon"></i> 8天7夜</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="day-tabs" id="day-tabs"></div>
+        <div class="day-header">
+          <div class="day-label" id="day-label"></div>
+          <button class="icon-btn" onclick="editDayTitle()"><i class="ti ti-pencil"></i></button>
+        </div>
+        <div id="day-content"></div>
+        <button class="add-row-btn" onclick="openAddModal()"><i class="ti ti-plus"></i>新增行程項目</button>
+      </div>
+    </div>
+
+    <!-- 換算 -->
+    <div class="tab" id="tab-currency">
+      <div class="card">
+        <div class="rate-header">
+          <div class="card-title" style="margin-bottom:0"><i class="ti ti-currency-yen"></i>貨幣換算</div>
+          <button class="update-btn" id="update-btn" onclick="fetchRate()">
+            <i class="ti ti-refresh" id="refresh-icon"></i>更新匯率
+          </button>
+        </div>
+        <div class="rate-grid">
+          <div class="rate-box"><div class="rate-box-label">TWD → JPY</div><div class="rate-box-val" id="r-twd2jpy">1 TWD ≈ 4.72 ¥</div></div>
+          <div class="rate-box"><div class="rate-box-label">JPY → TWD</div><div class="rate-box-val" id="r-jpy2twd">100 ¥ ≈ 21.2 元</div></div>
+        </div>
+        <div class="rate-info" id="rate-info">
+          預設匯率 <span class="badge badge-static"><i class="ti ti-clock"></i> 未更新</span>
+        </div>
+        <div class="field"><label>輸入金額</label><input type="number" id="conv-amt" value="1000" inputmode="decimal" oninput="convert()"></div>
+        <div class="field"><label>換算方向</label>
+          <select id="conv-dir" onchange="convert()">
+            <option value="twd2jpy">TWD → JPY（台幣 → 日幣）</option>
+            <option value="jpy2twd">JPY → TWD（日幣 → 台幣）</option>
+          </select>
+        </div>
+        <div class="result-box">
+          <div class="result-box-label">換算結果</div>
+          <div class="result-box-val" id="conv-result">¥ 4,720</div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:8px">日幣快速換算</div>
+        <div class="quick-btns">
+          <button class="quick-btn" onclick="quickConv(500)">¥500</button>
+          <button class="quick-btn" onclick="quickConv(1000)">¥1,000</button>
+          <button class="quick-btn" onclick="quickConv(3000)">¥3,000</button>
+          <button class="quick-btn" onclick="quickConv(5000)">¥5,000</button>
+          <button class="quick-btn" onclick="quickConv(10000)">¥10,000</button>
+        </div>
+        <div class="quick-result" id="quick-result"></div>
+        <div class="rate-note">來源：Frankfurter 歐洲央行匯率，實際依當日銀行牌告為準</div>
+      </div>
+      <div class="card">
+        <div class="section-header">
+          <div class="card-title" style="margin-bottom:0"><i class="ti ti-train"></i>行程交通費參考</div>
+          <button class="add-inline-btn" onclick="openTransportAdd()"><i class="ti ti-plus"></i>新增</button>
+        </div>
+        <div id="transport-list"></div>
+        <div class="total-line"><span>合計</span><span id="transport-total">¥0</span></div>
+      </div>
+    </div>
+
+    <!-- 預算 -->
+    <div class="tab" id="tab-budget">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-pie"></i>預算總覽</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-label">總預算 (TWD)</div><div class="metric-val" id="ov-total">未設定</div></div>
+          <div class="metric"><div class="metric-label">實際花費</div><div class="metric-val" id="ov-spent">$0</div></div>
+          <div class="metric"><div class="metric-label">剩餘</div><div class="metric-val ok" id="ov-remain">—</div></div>
+          <div class="metric"><div class="metric-label">使用率</div><div class="metric-val" id="ov-pct">—</div></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="ov-bar" style="width:0%"></div></div>
+        <div class="prog-label" id="ov-prog-label">尚未設定預算</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-settings"></i>設定預算</div>
+        <div class="total-budget-wrap">
+          <label>總預算 (TWD)</label>
+          <input type="number" class="total-budget-input" id="total-budget-input" placeholder="例：80000" inputmode="numeric" oninput="onTotalChange()">
+        </div>
+        <div id="cat-budget-rows"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-chart-bar"></i>預算 vs 實際花費</div>
+        <div id="cat-compare"></div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#B5D4F4"></div>預算上限</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div>實際花費</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>超支</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 記帳 -->
+    <div class="tab" id="tab-expense">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-plus-circle"></i>新增費用</div>
+        <div class="field"><label>項目名稱</label><input type="text" id="e-name" placeholder="例：拉麵、JR票、住宿…"></div>
+        <div class="field-row">
+          <div class="field"><label>金額</label><input type="number" id="e-amount" placeholder="0" inputmode="decimal"></div>
+          <div class="field"><label>幣別</label><select id="e-cur"><option value="twd">TWD 台幣</option><option value="jpy">JPY 日幣</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>類別</label>
+            <select id="e-cat">
+              <option value="flight">✈️ 機票</option>
+              <option value="hotel">🏨 住宿</option>
+              <option value="food">🍜 美食</option>
+              <option value="trans">🚇 交通</option>
+              <option value="sight">🎡 景點</option>
+              <option value="shop">🛍 購物</option>
+            </select>
+          </div>
+          <div class="field"><label>天數</label>
+            <select id="e-day">
+              <option>D1</option><option>D2</option><option>D3</option><option>D4</option>
+              <option>D5</option><option>D6</option><option>D7</option><option>D8</option>
+            </select>
+          </div>
+        </div>
+        <button class="submit-btn" onclick="addExp()">新增費用</button>
+        <div class="success-toast" id="exp-ok"><i class="ti ti-check"></i>已記錄！</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-list"></i>費用明細</div>
+        <div id="exp-list"><div class="empty-msg">尚無記錄，出發後開始記帳吧！</div></div>
+        <div class="total-line"><span>合計 (TWD)</span><span id="exp-total">$0</span></div>
+      </div>
+    </div>
+
+  </div><!-- scroll-area -->
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('itinerary',this)"><i class="ti ti-calendar"></i>行程</button>
+    <button class="nav-btn" onclick="switchTab('currency',this)"><i class="ti ti-currency-yen"></i>換算</button>
+    <button class="nav-btn" onclick="switchTab('budget',this)"><i class="ti ti-wallet"></i>預算</button>
+    <button class="nav-btn" onclick="switchTab('expense',this)"><i class="ti ti-receipt"></i>記帳</button>
+  </nav>
+</div>
+
+<!-- 行程編輯 Modal -->
+<div class="modal-overlay" id="item-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-edit"></i><span id="item-modal-title">編輯行程</span></div>
+    <div class="field-row">
+      <div class="field"><label>時間</label><input type="text" id="f-time" placeholder="09:00"></div>
+      <div class="field"><label>類別</label>
+        <select id="f-tag">
+          <option value="t">🚇 交通</option><option value="s">🏯 景點</option>
+          <option value="h">🏨 住宿</option><option value="f">🍜 美食</option><option value="a">🎫 活動</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>行程名稱</label><input type="text" id="f-name" placeholder="例：富田農場"></div>
+    <div class="field"><label>備註</label><textarea id="f-note" placeholder="選填：費用、提醒…"></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeItemModal()">取消</button>
+      <button class="btn-save" onclick="saveItem()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 交通費編輯 Modal -->
+<div class="modal-overlay" id="transport-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title"><i class="ti ti-train"></i><span id="transport-modal-title">新增費用</span></div>
+    <div class="field"><label>名稱</label><input type="text" id="t-name" placeholder="例：旭川→札幌 JR"></div>
+    <div class="field"><label>金額（¥）</label><input type="number" id="t-cost" placeholder="0" inputmode="numeric"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeTransportModal()">取消</button>
+      <button class="btn-save" onclick="saveTransport()">儲存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ─────────────────────────────────────────────
+let TWD2JPY = 4.72;
+
+const CATS = [
+  { key:'flight', name:'✈️ 機票', color:'#185FA5', track:'#B5D4F4' },
+  { key:'hotel',  name:'🏨 住宿', color:'#7F77DD', track:'#CECBF6' },
+  { key:'food',   name:'🍜 美食', color:'#EF9F27', track:'#FAC775' },
+  { key:'trans',  name:'🚇 交通', color:'#1D9E75', track:'#9FE1CB' },
+  { key:'sight',  name:'🎡 景點', color:'#D4537E', track:'#F4C0D1' },
+  { key:'shop',   name:'🛍 購物', color:'#E24B4A', track:'#F7C1C1' },
+];
+const catColors = {};
+CATS.forEach(c => catColors[c.key] = c.color);
+
+let catBudgets = {}, catSpent = {};
+CATS.forEach(c => { catBudgets[c.key]=0; catSpent[c.key]=0; });
+let totalBudget=0, totalSpent=0;
+
+const tagLabel = { t:'交通', s:'景點', h:'住宿', f:'美食', a:'活動' };
+const tagClass  = { t:'tag-t', s:'tag-s', h:'tag-h', f:'tag-f', a:'tag-a' };
+
+let activeDay=0, editIndex=-1, transportEditIdx=-1;
+
+let transportItems = [
+  {name:'新千歲→札幌 (JR)', cost:1230},
+  {name:'札幌→富良野 (高速巴士)', cost:2700},
+  {name:'富良野→薰衣草花田 (JR)', cost:320},
+  {name:'富良野→美瑛 (JR)', cost:800},
+  {name:'美遊巴士半日遊', cost:4500},
+  {name:'美瑛→旭川 (JR)', cost:680},
+  {name:'旭川→札幌 (JR)', cost:5440},
+  {name:'札幌→南小樽 (JR)', cost:1800},
+  {name:'小樽→札幌 (JR)', cost:1800},
+  {name:'旭山動物園 門票', cost:820},
+  {name:'JRPASS（預估）', cost:11500},
+];
+
+let days = [
+  {label:'D1',date:'6/29',title:'抵達富良野',items:[
+    {time:'06:20',name:'桃園→新千歲機場',note:'虎航 第一航廈',tag:'t'},
+    {time:'12:09',name:'新千歲→札幌 JR',note:'¥1,230，最晚搭12:29',tag:'t'},
+    {time:'13:07',name:'札幌 買午餐 & JR車票',note:'JR綠色窗口、便當/拉麵/丼飯',tag:'f'},
+    {time:'14:50',name:'札幌→富良野 高速巴士',note:'¥2,700，約2h37m',tag:'t'},
+    {time:'17:30',name:'Check in 富良野Natulux飯店',note:'',tag:'h'},
+    {time:'18:00',name:'晚餐',note:'唯我獨尊咖哩 / 富川製麵拉麵',tag:'f'},
+  ]},
+  {label:'D2',date:'6/30',title:'薰衣草一日遊',items:[
+    {time:'10:00',name:'富良野農夫市集 & 早餐',note:'10點開門',tag:'f'},
+    {time:'11:53',name:'富良野→薰衣草花田站 JR',note:'¥320',tag:'t'},
+    {time:'12:16',name:'富田農場 & 富田哈密瓜工房',note:'午餐 & 下午茶',tag:'s'},
+    {time:'15:00',name:'北星山薰衣草園',note:'搭纜車上山看薰衣草',tag:'s'},
+    {time:'17:30',name:'中富良野→富良野 JR',note:'¥230',tag:'t'},
+    {time:'17:40',name:'晚餐',note:'唯我獨尊咖哩 / 富川製麵拉麵',tag:'f'},
+  ]},
+  {label:'D3',date:'7/1',title:'美瑛 → 旭川',items:[
+    {time:'08:12',name:'富良野→美瑛 JR',note:'¥800',tag:'t'},
+    {time:'08:44',name:'四季情報館寄放行李',note:'報名美遊巴士',tag:'a'},
+    {time:'09:45',name:'美遊巴士半日遊',note:'¥4,500，至12:50',tag:'s'},
+    {time:'12:50',name:'午餐 Cafe Junpei',note:'有名炸蝦店',tag:'f'},
+    {time:'13:30',name:'逛美瑛市區',note:'四季之塔、美瑛神社',tag:'s'},
+    {time:'16:28',name:'美瑛→旭川 JR',note:'¥680',tag:'t'},
+    {time:'17:10',name:'Check in 旭川JR Inn',note:'',tag:'h'},
+    {time:'17:40',name:'晚餐',note:'天金/青葉/蜂屋/梅光軒',tag:'f'},
+  ]},
+  {label:'D4',date:'7/2',title:'旭川 → 札幌',items:[
+    {time:'08:30',name:'旭山動物園',note:'巴士¥500 + 門票¥820',tag:'s'},
+    {time:'12:30',name:'旭川神社',note:'巴士¥200',tag:'s'},
+    {time:'14:00',name:'六花亭豐岡店 下午茶',note:'巴士¥200',tag:'f'},
+    {time:'18:00',name:'旭川→札幌 JR',note:'¥5,440，需預訂指定席',tag:'t'},
+    {time:'20:00',name:'Check in Fav Lux 札幌',note:'薄野站附近',tag:'h'},
+    {time:'20:00',name:'晚餐',note:'麵屋雪風 / SUMIRE',tag:'f'},
+  ]},
+  {label:'D5',date:'7/3',title:'小樽一日遊',items:[
+    {time:'09:10',name:'札幌→南小樽 JR',note:'¥1,800',tag:'t'},
+    {time:'10:00',name:'早餐 龜十麵包 & 大福',note:'',tag:'f'},
+    {time:'10:30',name:'住吉神社',note:'看景',tag:'s'},
+    {time:'11:30',name:'小樽運河 & 周邊逛街',note:'LeTao/北菓樓/六花亭/玻璃工房',tag:'s'},
+    {time:'16:00',name:'小樽運河遊船（可選）',note:'¥1,800',tag:'s'},
+    {time:'17:00',name:'晚餐 若雞時代',note:'',tag:'f'},
+    {time:'19:00',name:'小樽→札幌 JR',note:'¥1,800',tag:'t'},
+  ]},
+  {label:'D6',date:'7/4',title:'札幌市區',items:[
+    {time:'早',name:'場外市場早餐',note:'帝王蟹 & 海鮮',tag:'f'},
+    {time:'午',name:'北海道神宮 & 圓山動物園',note:'¥800 門票',tag:'s'},
+    {time:'午',name:'午餐 奧芝商店湯咖哩',note:'',tag:'f'},
+    {time:'午後',name:'森彥咖啡 下午茶',note:'',tag:'f'},
+    {time:'晚',name:'逛札幌車站→大通站',note:'Bic Camera / Yodobashi',tag:'s'},
+    {time:'宵夜',name:'夜晚聖代',note:'',tag:'f'},
+  ]},
+  {label:'D7',date:'7/5',title:'札幌市區',items:[
+    {time:'早',name:'Ario購物中心',note:'10點開門',tag:'s'},
+    {time:'早',name:'啤酒博物館',note:'11點開門',tag:'s'},
+    {time:'午',name:'午餐 Ario mall',note:'',tag:'f'},
+    {time:'午後',name:'大通公園→電視塔→狸小路商店街',note:'買藥妝',tag:'s'},
+    {time:'晚',name:'晚餐 爐端燒 / 湯咖哩',note:'',tag:'f'},
+    {time:'晚',name:'藻岩山夜景（可選）',note:'',tag:'s'},
+  ]},
+  {label:'D8',date:'7/6',title:'回程',items:[
+    {time:'早',name:'行李打包→前往新千歲機場',note:'早餐吃麥當勞',tag:'t'},
+    {time:'機場',name:'新千歲機場購物',note:'溫泉 / 美食 / 伴手禮',tag:'s'},
+    {time:'回程',name:'搭機回台灣',note:'虎航',tag:'t'},
+  ]},
+];
+
+let expenses = [];
+
+// ── Itinerary ─────────────────────────────────────────
+function renderDayTabs() {
+  document.getElementById('day-tabs').innerHTML = days.map((d,i) =>
+    `<button class="day-tab${i===activeDay?' active':''}" onclick="selectDay(${i})">${d.label}<br><span style="font-size:9px">${d.date}</span></button>`
+  ).join('');
+}
+function selectDay(i) {
+  activeDay = i;
+  renderDayTabs();
+  renderDayContent();
+  document.getElementById('scroll-area').scrollTop = 0;
+}
+function renderDayContent() {
+  const d = days[activeDay];
+  document.getElementById('day-label').textContent = `${d.label} ${d.date} · ${d.title}`;
+  document.getElementById('day-content').innerHTML = d.items.length ? d.items.map((item,i) => `
+    <div class="trip-item">
+      <div class="trip-time">${item.time}</div>
+      <div class="trip-body">
+        <div class="trip-name">${item.name}</div>
+        ${item.note ? `<div class="trip-note">${item.note}</div>` : ''}
+      </div>
+      <span class="trip-tag ${tagClass[item.tag]}">${tagLabel[item.tag]}</span>
+      <div class="trip-actions">
+        <button class="icon-btn" onclick="openEditModal(${i})"><i class="ti ti-edit"></i></button>
+        <button class="icon-btn del" onclick="deleteItem(${i})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('') : '<div class="empty-msg">點下方按鈕新增第一個行程</div>';
+}
+function openAddModal() {
+  editIndex = -1;
+  document.getElementById('item-modal-title').textContent = '新增行程項目';
+  ['f-time','f-name','f-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-tag').value = 't';
+  document.getElementById('item-modal').classList.add('open');
+}
+function openEditModal(i) {
+  editIndex = i;
+  const item = days[activeDay].items[i];
+  document.getElementById('item-modal-title').textContent = '編輯行程項目';
+  document.getElementById('f-time').value = item.time;
+  document.getElementById('f-name').value = item.name;
+  document.getElementById('f-note').value = item.note;
+  document.getElementById('f-tag').value = item.tag;
+  document.getElementById('item-modal').classList.add('open');
+}
+function closeItemModal() { document.getElementById('item-modal').classList.remove('open'); }
+function saveItem() {
+  const time = document.getElementById('f-time').value.trim();
+  const name = document.getElementById('f-name').value.trim();
+  const note = document.getElementById('f-note').value.trim();
+  const tag  = document.getElementById('f-tag').value;
+  if (!name) return;
+  if (editIndex === -1) days[activeDay].items.push({time,name,note,tag});
+  else days[activeDay].items[editIndex] = {time,name,note,tag};
+  closeItemModal();
+  renderDayContent();
+}
+function deleteItem(i) {
+  if (!confirm('確定刪除這個行程？')) return;
+  days[activeDay].items.splice(i, 1);
+  renderDayContent();
+}
+function editDayTitle() {
+  const d = days[activeDay];
+  const t = prompt('修改本日標題：', d.title);
+  if (t && t.trim()) { d.title = t.trim(); renderDayContent(); }
+}
+
+// ── Currency ──────────────────────────────────────────
+async function fetchRate() {
+  const btn  = document.getElementById('update-btn');
+  const icon = document.getElementById('refresh-icon');
+  btn.disabled = true;
+  icon.classList.add('spin');
+  document.getElementById('rate-info').innerHTML = '正在更新…';
+  try {
+    const res  = await fetch('https://api.frankfurter.app/latest?from=TWD&to=JPY');
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    const rate = data.rates?.JPY;
+    if (!rate) throw new Error();
+    TWD2JPY = parseFloat(rate.toFixed(4));
+    const now = new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('r-twd2jpy').textContent = `1 TWD ≈ ${TWD2JPY.toFixed(2)} ¥`;
+    document.getElementById('r-jpy2twd').textContent = `100 ¥ ≈ ${(100/TWD2JPY).toFixed(1)} 元`;
+    document.getElementById('rate-info').innerHTML =
+      `更新時間：${now}（${data.date}）<span class="badge badge-live"><i class="ti ti-circle-check"></i> 即時匯率</span>`;
+    convert();
+  } catch(e) {
+    document.getElementById('rate-info').innerHTML =
+      `<span class="badge badge-err"><i class="ti ti-alert-circle"></i> 更新失敗，請確認網路連線</span>`;
+  }
+  icon.classList.remove('spin');
+  btn.disabled = false;
+}
+function convert() {
+  const amt = parseFloat(document.getElementById('conv-amt').value) || 0;
+  const dir = document.getElementById('conv-dir').value;
+  document.getElementById('conv-result').textContent = dir === 'twd2jpy'
+    ? '¥ ' + Math.round(amt * TWD2JPY).toLocaleString()
+    : 'TWD ' + (amt / TWD2JPY).toFixed(1);
+}
+function quickConv(jpy) {
+  document.getElementById('quick-result').textContent =
+    `¥${jpy.toLocaleString()} ≈ TWD ${(jpy / TWD2JPY).toFixed(1)}`;
+}
+
+// ── Transport ─────────────────────────────────────────
+function renderTransport() {
+  const total = transportItems.reduce((s,t) => s+t.cost, 0);
+  document.getElementById('transport-list').innerHTML = transportItems.map((t,i) => `
+    <div class="transport-row">
+      <span class="transport-name">${t.name}</span>
+      <span class="transport-cost">¥${t.cost.toLocaleString()}</span>
+      <div class="transport-actions">
+        <button class="icon-btn" onclick="openTransportEdit(${i})"><i class="ti ti-edit"></i></button>
+        <button class="icon-btn del" onclick="deleteTransport(${i})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('');
+  document.getElementById('transport-total').textContent = '¥' + total.toLocaleString();
+}
+function openTransportAdd() {
+  transportEditIdx = -1;
+  document.getElementById('transport-modal-title').textContent = '新增費用';
+  document.getElementById('t-name').value = '';
+  document.getElementById('t-cost').value = '';
+  document.getElementById('transport-modal').classList.add('open');
+}
+function openTransportEdit(i) {
+  transportEditIdx = i;
+  document.getElementById('transport-modal-title').textContent = '編輯費用';
+  document.getElementById('t-name').value = transportItems[i].name;
+  document.getElementById('t-cost').value = transportItems[i].cost;
+  document.getElementById('transport-modal').classList.add('open');
+}
+function closeTransportModal() { document.getElementById('transport-modal').classList.remove('open'); }
+function saveTransport() {
+  const name = document.getElementById('t-name').value.trim();
+  const cost = parseInt(document.getElementById('t-cost').value) || 0;
+  if (!name) return;
+  if (transportEditIdx === -1) transportItems.push({name, cost});
+  else transportItems[transportEditIdx] = {name, cost};
+  closeTransportModal();
+  renderTransport();
+}
+function deleteTransport(i) {
+  if (!confirm('確定刪除？')) return;
+  transportItems.splice(i, 1);
+  renderTransport();
+}
+
+// ── Budget ────────────────────────────────────────────
+function floorPct(spent, budget) {
+  if (budget <= 0) return spent > 0 ? 100 : 0;
+  return Math.min(100, Math.floor(spent / budget * 100));
+}
+function precPct(spent, budget) {
+  if (budget <= 0) return spent > 0 ? '未設預算' : '—';
+  return (Math.floor(spent / budget * 1000) / 10).toFixed(1) + '%';
+}
+
+function onTotalChange() {
+  totalBudget = parseInt(document.getElementById('total-budget-input').value) || 0;
+  renderOverview(); renderCompare();
+}
+function onCatChange(key) {
+  catBudgets[key] = parseInt(document.getElementById('ci-'+key).value) || 0;
+  renderOverview(); renderCompare();
+}
+function renderCatBudgetRows() {
+  document.getElementById('cat-budget-rows').innerHTML = CATS.map(c => `
+    <div class="budget-input-row">
+      <div class="budget-cat-label"><div class="budget-dot" style="background:${c.color}"></div>${c.name}</div>
+      <span style="font-size:12px;color:var(--text2);margin-right:4px">TWD</span>
+      <input type="number" id="ci-${c.key}" class="budget-cat-input" placeholder="0"
+        inputmode="numeric" value="${catBudgets[c.key]||''}" oninput="onCatChange('${c.key}')">
+    </div>`).join('');
+}
+function renderOverview() {
+  const remain = totalBudget - totalSpent;
+  const p = totalBudget > 0 ? Math.min(100, Math.floor(totalSpent/totalBudget*100)) : 0;
+  document.getElementById('ov-total').textContent   = totalBudget ? '$'+totalBudget.toLocaleString() : '未設定';
+  document.getElementById('ov-spent').textContent   = '$'+Math.round(totalSpent).toLocaleString();
+  document.getElementById('ov-remain').textContent  = totalBudget ? '$'+remain.toLocaleString() : '—';
+  document.getElementById('ov-remain').className    = 'metric-val '+(remain<0?'over':'ok');
+  document.getElementById('ov-pct').textContent     = totalBudget ? p+'%' : '—';
+  const bar = document.getElementById('ov-bar');
+  bar.style.width = p+'%';
+  bar.style.background = p>=100?'#dc2626':p>=80?'#d97706':'#185FA5';
+  document.getElementById('ov-prog-label').textContent = totalBudget
+    ? p+'% 已使用'+(remain<0?' （超支 $'+Math.abs(remain).toLocaleString()+'）':'')
+    : '尚未設定預算';
+}
+function renderCompare() {
+  document.getElementById('cat-compare').innerHTML = CATS.map(c => {
+    const bgt = catBudgets[c.key]||0;
+    const spt = Math.round(catSpent[c.key]||0);
+    const isOver = bgt>0 && spt>bgt;
+    const noBgt  = bgt===0;
+    const sptW   = noBgt ? (spt>0?100:0) : floorPct(spt,bgt);
+    const pctTxt = precPct(spt,bgt);
+    return `
+      <div class="compare-row">
+        <div class="compare-header">
+          <div class="budget-dot" style="background:${c.color}"></div>
+          <span class="compare-name">${c.name}</span>
+          <span class="compare-pct" style="color:${isOver?'#dc2626':'var(--text2)'}">${pctTxt}</span>
+          ${isOver?'<span class="over-badge">超支</span>':''}
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">預算</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${noBgt?0:100}%;background:${c.track}"></div></div>
+          <span class="bar-amt">${bgt?'$'+bgt.toLocaleString():'<span style="color:var(--text3)">未設定</span>'}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lbl">花費</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${sptW}%;background:${isOver?'#dc2626':c.color}"></div></div>
+          <span class="bar-amt ${isOver?'over-text':''}">$${spt.toLocaleString()}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ── Expense ───────────────────────────────────────────
+function addExp() {
+  const name = document.getElementById('e-name').value.trim();
+  const raw  = parseFloat(document.getElementById('e-amount').value) || 0;
+  const cur  = document.getElementById('e-cur').value;
+  const cat  = document.getElementById('e-cat').value;
+  const day  = document.getElementById('e-day').value;
+  if (!name || !raw) return;
+  const twd = cur==='jpy' ? parseFloat((raw/TWD2JPY).toFixed(1)) : raw;
+  const display = cur==='jpy' ? `¥${raw.toLocaleString()} (≈$${twd})` : `$${raw.toLocaleString()}`;
+  expenses.unshift({name, twd, display, cat, day});
+  totalSpent = 0;
+  CATS.forEach(c => catSpent[c.key]=0);
+  expenses.forEach(e => { totalSpent+=e.twd; if(catSpent[e.cat]!==undefined) catSpent[e.cat]+=e.twd; });
+  document.getElementById('exp-list').innerHTML = expenses.map(e =>
+    `<div class="exp-list-item">
+      <div class="exp-label"><div class="exp-dot" style="background:${catColors[e.cat]||'#888'}"></div>${e.day} ${e.name}</div>
+      <span class="exp-amt">${e.display}</span>
+    </div>`).join('');
+  document.getElementById('exp-total').textContent = '$'+Math.round(totalSpent).toLocaleString();
+  renderOverview(); renderCompare();
+  document.getElementById('e-name').value = '';
+  document.getElementById('e-amount').value = '';
+  const ok = document.getElementById('exp-ok');
+  ok.style.display = 'flex';
+  setTimeout(() => ok.style.display='none', 1800);
+}
+
+// ── Nav ───────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('scroll-area').scrollTop = 0;
+}
+
+// 點擊遮罩關閉 modal
+document.getElementById('item-modal').addEventListener('click', function(e){ if(e.target===this) closeItemModal(); });
+document.getElementById('transport-modal').addEventListener('click', function(e){ if(e.target===this) closeTransportModal(); });
+
+// ── Init ──────────────────────────────────────────────
+renderDayTabs();
+renderDayContent();
+renderTransport();
+renderCatBudgetRows();
+renderOverview();
+renderCompare();
+</script>
+</body>
+</html>
